@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커넥트리플 2027 체험단 운세 뽑기</title>
+<meta name="description" content="커넥트리플 체험단 멤버용 2027 신년 운세. 카페 가입 월·일과 활동 숫자로 블로거 유형, 블로그 사주, 체험단 당첨운·상위노출운·수익운·서이추운·등업운을 뽑아요. 재미로 보는 운세예요.">
+<meta property="og:title" content="커넥트리플 2027 체험단 운세 뽑기">
+<meta property="og:description" content="카페 가입 월·일로 뽑는 2027 블로거 운세. 캡슐 하나 뽑고 댓글로 공유해요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23BFEBDC'/%3E%3Cpath d='M32 4a28 28 0 0 1 0 56z' fill='%23F7CBDA'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --paper:#F6F6FB;
+    --ink:#3A3650;
+    --ink-soft:#7A7693;
+    --line:#E6E4F2;
+    --lav:#CFC8F3;
+    --lav-deep:#A99EE6;
+    --mint:#BFEBDC;
+    --mint-deep:#7FCFB6;
+    --sky:#C3DDF8;
+    --sky-deep:#86B9EE;
+    --pink:#F7CBDA;
+    --pink-deep:#EE9DB8;
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gowun Dodum",system-ui,sans-serif;font-size:16px;line-height:1.6}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 18px 60px}
+  h1,h2,h3{font-family:"Jua",sans-serif;font-weight:400;margin:0}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{width:100%;max-width:460px}
+
+  /* 상단 */
+  .hero{text-align:center}
+  .hero .machine{width:min(240px,70vw);margin:0 auto 10px;display:block}
+  .hero h1{font-size:34px;line-height:1.2;letter-spacing:-.5px}
+  .hero p{margin:8px 0 0;color:var(--ink-soft);font-size:15px}
+
+  /* 카드 공통 */
+  .card{background:var(--paper);border-radius:var(--radius);padding:22px 20px;margin-top:22px}
+  .card h2{font-size:21px;margin-bottom:14px}
+
+  /* 폼 */
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:14px;color:var(--ink-soft)}
+  .field input,.field select{
+    width:100%;height:46px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);
+    background:#fff;color:var(--ink);font:inherit;font-size:16px;outline:none;appearance:none;
+  }
+  .field input:focus,.field select:focus{border-color:var(--lav-deep);box-shadow:0 0 0 3px rgba(169,158,230,.25)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field .unit{position:relative}
+  .field .unit input{padding-right:40px}
+  .field .unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-soft);font-size:14px}
+  .hint{font-size:13px;color:var(--ink-soft);margin:-4px 0 14px}
+  .primary{
+    width:100%;height:54px;border:0;border-radius:18px;background:var(--ink);color:#fff;
+    font-family:"Jua",sans-serif;font-size:20px;letter-spacing:.5px;margin-top:6px;
+    transition:transform .12s ease,opacity .2s;
+  }
+  .primary:active{transform:scale(.98)}
+  .primary:disabled{opacity:.5;cursor:default}
+  .primary:focus-visible,.ghost:focus-visible{outline:3px solid var(--lav-deep);outline-offset:3px}
+  .ghost{
+    height:46px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:15px;
+  }
+  .error{color:#C85C7C;font-size:14px;margin-top:10px;display:none}
+
+  /* 뽑기 연출 */
+  .stage{display:none;text-align:center;padding:10px 0 0}
+  .stage.on{display:block}
+  .stage .machine{width:min(260px,72vw);margin:0 auto;display:block}
+  .stage p{color:var(--ink-soft);margin-top:10px;font-size:15px}
+  .capsule-out{
+    width:120px;height:120px;margin:-30px auto 0;position:relative;opacity:0;transform:scale(.3);
+  }
+  .capsule-out svg{width:100%;height:100%;display:block}
+
+  /* 결과 */
+  .result{display:none}
+  .result.on{display:block}
+  .type-card{
+    background:#fff;border-radius:var(--radius);padding:24px 20px 20px;margin-top:22px;text-align:center;
+    border:2px solid var(--line);position:relative;overflow:hidden;
+  }
+  .type-card .badge{
+    display:inline-block;font-size:13px;color:var(--ink-soft);background:var(--paper);border-radius:999px;padding:4px 12px;
+  }
+  .type-card .emoji{width:96px;height:96px;margin:14px auto 6px;display:block}
+  .type-card h2{font-size:30px;line-height:1.2;margin-bottom:8px}
+  .type-card .nick{font-size:15px;color:var(--ink-soft)}
+  .type-card .desc{margin:12px auto 0;max-width:36ch;font-size:15px;line-height:1.65}
+  .score{display:flex;justify-content:center;gap:4px;margin-top:14px}
+  .score i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+  .score i.on{background:var(--lav-deep)}
+  .score-label{font-size:13px;color:var(--ink-soft);margin-top:6px}
+
+  .saju{background:#fff;border-radius:var(--radius);padding:20px 18px;margin-top:14px;border:2px solid var(--line)}
+  .saju h2{font-size:19px;margin-bottom:12px;text-align:center}
+  .saju .tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .saju .tile{background:var(--paper);border-radius:16px;padding:12px 6px;text-align:center}
+  .saju .tile small{display:block;font-size:12px;color:var(--ink-soft)}
+  .saju .tile b{display:block;font-family:"Jua";font-weight:400;font-size:22px;margin-top:2px;line-height:1.2}
+  .saju .tile .hanja{font-size:30px;line-height:1.1}
+  .saju .tile svg{width:44px;height:44px;display:block;margin:4px auto 2px}
+  .saju .tile .sub{font-size:12px;color:var(--ink-soft);margin-top:2px}
+  .saju .tile .stars{color:var(--lav-deep);letter-spacing:1px;font-size:14px}
+  .saju p{margin:12px 0 0;font-size:15px}
+  .saju .months{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+  .saju .months small{font-size:13px;color:var(--ink-soft);margin-right:2px}
+  .saju .chip{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--mint)}
+  .saju .chip.warn{background:var(--pink)}
+  .tarot{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;background:#fff;border-radius:var(--radius);padding:16px 18px;margin-top:12px;border:2px solid var(--line)}
+  .tarot .tcard{width:92px;height:136px;border-radius:12px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 6px;text-align:center;border:3px solid var(--lav)}
+  .tarot .tcard .num{font-family:"Jua";font-size:13px;letter-spacing:1px;opacity:.8}
+  .tarot .tcard svg{width:52px;height:52px}
+  .tarot .tcard .tname{font-family:"Jua";font-size:14px;line-height:1.2}
+  .tarot h3{font-size:17px;margin-bottom:4px}
+  .tarot h3 span{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:4px}
+  .tarot p{margin:0;font-size:14.5px}
+  .sec{display:flex;align-items:center;gap:10px;margin:26px 2px 10px;font-family:"Jua";font-size:17px;color:var(--ink)}
+  .sec::after{content:"";flex:1;height:1.5px;background:var(--line)}
+  .sec small{font-family:"Gowun Dodum";font-size:13px;color:var(--ink-soft)}
+  .type-card .desc{margin:10px auto 0;max-width:30ch;font-size:15px;line-height:1.6}
+  .mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  .mini div{background:#fff;border-radius:14px;padding:10px 6px;text-align:center}
+  .mini small{display:block;font-size:12px;color:var(--ink-soft)}
+  .mini b{display:block;font-family:"Jua";font-weight:400;font-size:19px;color:var(--lav-deep)}
+  .saju{padding:16px 16px 18px}
+  .saju .tiles{margin-bottom:4px}
+  .saju .row{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1.5px solid var(--line)}
+  .saju .row:first-of-type{border-top:0}
+  .saju .row .ic{width:40px;height:40px;border-radius:12px;background:var(--paper);display:grid;place-items:center}
+  .saju .row .ic svg{width:28px;height:28px}
+  .saju .row h3{font-size:16px;margin-bottom:3px}
+  .saju .row h3 span{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:4px}
+  .saju .row h3 .stars{color:var(--lav-deep);letter-spacing:1px;font-size:13px;margin-left:6px}
+  .saju .row p{margin:0;font-size:14.5px;line-height:1.6}
+  .saju .row p + p{margin-top:4px;color:var(--ink-soft);font-size:14px}
+  .saju .months{margin-top:8px}
+  .fortunes{display:grid;gap:12px;margin-top:14px}
+  .f{
+    background:#fff;border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;
+  }
+  .f .dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+  .f .dot svg{width:30px;height:30px;display:block}
+  .f.lav .dot{background:var(--lav)} .f.mint .dot{background:var(--mint)} .f.sky .dot{background:var(--sky)} .f.pink .dot{background:var(--pink)}
+  .f h3{font-size:17px;margin-bottom:3px}
+  .f p{margin:0;font-size:15px}
+  .f .stars{font-size:13px;letter-spacing:2px;color:var(--lav-deep);margin-left:6px;vertical-align:1px}
+  .f h3 span{font-size:13px;color:var(--ink-soft);font-weight:400;margin-left:4px}
+  .cheer-card{background:#fff;border-radius:var(--radius);padding:18px 18px 16px;border:2px solid var(--line)}
+  .cheer-card p{margin:0;font-size:15.5px;line-height:1.7}
+  .cheer-card p b{font-weight:400;color:var(--lav-deep)}
+  .cheer{margin-top:12px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;text-align:center;font-family:"Jua";font-size:19px}
+
+  .lucky{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .lucky div{background:#fff;border-radius:16px;padding:14px 8px;text-align:center}
+  .lucky small{display:block;font-size:12px;color:var(--ink-soft)}
+  .lucky svg{width:30px;height:30px;display:block;margin:0 auto 4px}
+  .lucky b{display:block;font-family:"Jua";font-weight:400;font-size:20px;margin-top:4px}
+  .lucky .swatch{width:22px;height:22px;border-radius:50%;margin:6px auto 0;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+
+  .predict{margin-top:14px;background:#fff;border-radius:18px;padding:16px 18px;font-size:15px}
+  .predict b{font-family:"Jua";font-weight:400;font-size:19px;color:var(--lav-deep)}
+
+  .actions{display:flex;gap:10px;margin-top:18px}
+  .actions .primary{margin-top:0;flex:1}
+  .toast{font-size:14px;color:var(--mint-deep);text-align:center;margin-top:10px;min-height:20px}
+  .share-box{display:none;margin-top:10px}
+  .share-box textarea{width:100%;height:160px;border-radius:14px;border:1.5px solid var(--line);padding:12px;font:inherit;font-size:14px;resize:vertical}
+
+  .foot{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:28px;line-height:1.7}
+
+  /* 애니메이션 */
+  @keyframes jiggle{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,-3px) rotate(-6deg)}50%{transform:translate(2px,-1px) rotate(4deg)}75%{transform:translate(-1px,-4px) rotate(-3deg)}}
+  @keyframes knob{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+  @keyframes drop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(118px);opacity:1}}
+  @keyframes pop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+  @keyframes crack-l{to{transform:translate(-26px,-10px) rotate(-28deg);opacity:0}}
+  @keyframes crack-r{to{transform:translate(26px,-10px) rotate(28deg);opacity:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .stage.on .caps g{transform-origin:center;transform-box:fill-box;animation:jiggle .5s ease-in-out infinite}
+  .stage.on .knob{transform-origin:center;transform-box:fill-box;animation:knob 1.2s cubic-bezier(.5,0,.5,1) 1 forwards}
+  .stage.on .falling{animation:drop .9s ease-in .9s 1 forwards}
+  .capsule-out.show{animation:pop .5s cubic-bezier(.3,1.4,.5,1) forwards}
+  .capsule-out.open .half-l{animation:crack-l .5s ease-in forwards}
+  .capsule-out.open .half-r{animation:crack-r .5s ease-in forwards}
+  .result.on > *{animation:rise .5s ease both}
+  .result.on > *:nth-child(2){animation-delay:.1s}
+  .result.on > *:nth-child(3){animation-delay:.2s}
+  .result.on > *:nth-child(4){animation-delay:.3s}
+  .result.on > *:nth-child(5){animation-delay:.4s}
+  .result.on > *:nth-child(n+6){animation-delay:.5s}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+  @media (max-width:380px){
+    .row2{grid-template-columns:1fr}
+    .hero h1{font-size:30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 상단: 뽑기 기계 -->
+  <header class="hero" id="hero">
+    <svg class="machine" viewBox="0 0 240 300" aria-hidden="true">
+      <defs>
+        <clipPath id="domeClip"><circle cx="120" cy="105" r="78"/></clipPath>
+      </defs>
+      <!-- 받침 -->
+      <ellipse cx="120" cy="288" rx="78" ry="9" fill="#ECEAF7"/>
+      <!-- 몸통 -->
+      <rect x="48" y="176" width="144" height="110" rx="22" fill="#CFC8F3"/>
+      <rect x="48" y="176" width="144" height="26" rx="12" fill="#BDB4EE"/>
+      <!-- 유리 돔 -->
+      <circle cx="120" cy="105" r="80" fill="#F2F5FF" stroke="#DCD9F1" stroke-width="3"/>
+      <g clip-path="url(#domeClip)">
+        <g class="caps">
+          <g><circle cx="86" cy="150" r="16" fill="#BFEBDC"/><path d="M70 150a16 16 0 0 1 32 0z" fill="#fff" opacity=".55"/></g>
+          <g><circle cx="118" cy="158" r="16" fill="#F7CBDA"/><path d="M102 158a16 16 0 0 1 32 0z" fill="#fff" opacity=".55"/></g>
+          <g><circle cx="150" cy="150" r="16" fill="#C3DDF8"/><path d="M134 150a16 16 0 0 1 32 0z" fill="#fff" opacity=".55"/></g>
+          <g><circle cx="100" cy="124" r="16" fill="#C3DDF8"/><path d="M84 124a16 16 0 0 1 32 0z" fill="#fff" opacity=".55"/></g>
+          <g><circle cx="134" cy="126" r="16" fill="#BFEBDC"/><path d="M118 126a16 16 0 0 1 32 0z" fill="#fff" opacity=".55"/></g>
+          <g><circle cx="70" cy="120" r="14" fill="#F7CBDA"/><path d="M56 120a14 14 0 0 1 28 0z" fill="#fff" opacity=".55"/></g>
+          <g><circle cx="164" cy="122" r="14" fill="#CFC8F3"/><path d="M150 122a14 14 0 0 1 28 0z" fill="#fff" opacity=".55"/></g>
+          <g><circle cx="118" cy="96" r="15" fill="#F7CBDA"/><path d="M103 96a15 15 0 0 1 30 0z" fill="#fff" opacity=".55"/></g>
+        </g>
+      </g>
+      <!-- 돔 하이라이트 -->
+      <path d="M62 80q14-34 50-44" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+      <!-- 노브 -->
+      <g class="knob">
+        <circle cx="120" cy="214" r="17" fill="#fff" stroke="#A99EE6" stroke-width="3"/>
+        <rect x="116.5" y="200" width="7" height="28" rx="3.5" fill="#A99EE6"/>
+      </g>
+      <!-- 투출구 -->
+      <rect x="78" y="244" width="84" height="28" rx="10" fill="#3A3650"/>
+      <rect x="86" y="250" width="68" height="16" rx="6" fill="#5A5478"/>
+      <!-- 떨어지는 캡슐 (연출용) -->
+      <g class="falling" opacity="0">
+        <circle cx="120" cy="150" r="15" fill="#BFEBDC"/><path d="M105 150a15 15 0 0 1 30 0z" fill="#fff" opacity=".6"/>
+      </g>
+      <!-- 눈 -->
+      <circle cx="104" cy="196" r="3" fill="#3A3650"/><circle cx="136" cy="196" r="3" fill="#3A3650"/>
+      <path d="M112 203q8 6 16 0" fill="none" stroke="#3A3650" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="94" cy="203" r="4" fill="#F7CBDA" opacity=".8"/><circle cx="146" cy="203" r="4" fill="#F7CBDA" opacity=".8"/>
+    </svg>
+    <h1>2027 체험단 운세 뽑기</h1>
+    <p>커넥트리플 체험단 멤버용.<br>카페 가입 월·일로 36가지 운세 중 하나가 떨어져요.</p>
+  </header>
+
+  <!-- 입력 -->
+  <section class="card" id="formCard">
+    <h2>가입 정보 적기</h2>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="nick">닉네임</label>
+        <input id="nick" type="text" placeholder="예: 써즈" maxlength="20" autocomplete="off">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="month">가입 월</label>
+          <select id="month">
+            <option value="">고르기</option>
+            <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
+            <option value="4">4월</option><option value="5">5월</option><option value="6">6월</option>
+            <option value="7">7월</option><option value="8">8월</option><option value="9">9월</option>
+            <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="day">가입 일</label>
+          <select id="day"><option value="">고르기</option></select>
+        </div>
+      </div>
+      <p class="hint">카페 > 나의활동 탭에 'YYYY.MM.DD. 가입'으로 나와요. 거기서 월과 일만 골라 주세요.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="posts">내가 쓴 게시글</label>
+          <div class="unit"><input id="posts" type="number" inputmode="numeric" min="0" max="999999" placeholder="0"><span>개</span></div>
+        </div>
+        <div class="field">
+          <label for="comments">내가 쓴 댓글</label>
+          <div class="unit"><input id="comments" type="number" inputmode="numeric" min="0" max="999999" placeholder="0"><span>개</span></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="likes">내가 보낸 좋아요</label>
+          <div class="unit"><input id="likes" type="number" inputmode="numeric" min="0" max="999999" placeholder="0"><span>개</span></div>
+        </div>
+        <div class="field">
+          <label for="level">지금 등급</label>
+        <select id="level">
+          <option value="뉴비">뉴비</option>
+          <option value="체험신입">체험신입</option>
+          <option value="체험고수">체험고수</option>
+          <option value="체험만렙">체험만렙</option>
+          <option value="체험의신">체험의신</option>
+        </select>
+        </div>
+      </div>
+      <p class="hint">게시글·댓글·좋아요 숫자도 나의활동 탭에 있어요. 비율에 따라 활동 성향이 붙고 운 하나에 별이 더 붙어요.</p>
+      <button type="submit" class="primary" id="drawBtn">캡슐 뽑기</button>
+      <p class="error" id="err">가입 월과 일을 골라 주세요.</p>
+    </form>
+  </section>
+
+  <!-- 연출 -->
+  <section class="stage" id="stage" aria-live="polite">
+    <svg class="machine" viewBox="0 0 240 300" aria-hidden="true">
+    </svg>
+    <div class="capsule-out" id="capsuleOut">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <g class="half-l"><path d="M60 10a50 50 0 0 0 0 100z" fill="#BFEBDC"/><path d="M60 10a50 50 0 0 0-35 15l35 35z" fill="#fff" opacity=".5"/></g>
+        <g class="half-r"><path d="M60 10a50 50 0 0 1 0 100z" fill="#F7CBDA"/></g>
+        <circle cx="60" cy="60" r="18" fill="#fff" opacity=".9"/>
+      </svg>
+    </div>
+    <p id="stageMsg">레버를 돌리는 중…</p>
+  </section>
+
+  <!-- 결과 -->
+  <section class="result" id="result">
+    <div class="type-card">
+      <span class="badge" id="rBadge"></span>
+      <svg class="emoji" id="rIcon" viewBox="0 0 96 96" aria-hidden="true"></svg>
+      <h2 id="rType"></h2>
+      <div class="nick" id="rNick"></div>
+      <p class="desc" id="rDesc"></p>
+    </div>
+
+    <div class="mini" id="rMini"></div>
+
+    <div class="sec">블로그 사주 <small>가입 월·일로 봐요</small></div>
+    <div class="saju" id="rSaju"></div>
+
+    <div class="sec">올해의 타로 <small>활동 성향으로 봐요</small></div>
+    <div class="tarot" id="rTarot"></div>
+
+    <div class="sec">2027 다섯 가지 운</div>
+    <div class="fortunes" id="rFortunes"></div>
+
+    <div class="sec">행운 아이템</div>
+    <div class="lucky" id="rLucky"></div>
+
+    <div class="sec">응원 한마디 <small>유형 종합</small></div>
+    <div class="cheer-card" id="rCheer"></div>
+
+    <div class="actions">
+      <button class="ghost" id="againBtn" type="button">다시 뽑기</button>
+      <button class="primary" id="copyBtn" type="button">댓글용 복사</button>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="share-box" id="shareBox"><textarea id="shareText" readonly></textarea></div>
+  </section>
+
+  <p class="foot">재미로 보는 운세예요. 입력한 내용은 어디에도 저장되지 않아요.<br><a href="https://cafe.naver.com/dfan" target="_blank" rel="noopener noreferrer" style="color:var(--lav-deep)">커넥트리플 체험단 카페</a> · 연말 활동왕 이벤트 12/31까지</p>
+</div>
+
+
+<script>
+(function(){
+  // ---------- 상단 기계 SVG를 연출 영역에 복제 ----------
+  const heroSvg = document.querySelector('#hero .machine');
+  const stageSvg = document.querySelector('#stage .machine');
+  stageSvg.innerHTML = heroSvg.innerHTML.replace(/id="domeClip"/g,'id="domeClip2"').replace(/url\(#domeClip\)/g,'url(#domeClip2)');
+
+  // ---------- 데이터 ----------
+  const MONTHS = [
+    null,
+    {name:'새해 결심러', color:'lav',  icon:'resolve'},
+    {name:'꽃샘 준비러', color:'sky',  icon:'prep'},
+    {name:'새 학기 키워드러', color:'mint', icon:'keyword'},
+    {name:'벚꽃 포토러', color:'pink', icon:'photo'},
+    {name:'선물 체험러', color:'pink', icon:'gift'},
+    {name:'장마 홈카페러', color:'sky',  icon:'cup'},
+    {name:'휴가 호캉스러', color:'sky',  icon:'hotel'},
+    {name:'폭염 실내러', color:'mint', icon:'fan'},
+    {name:'추석 선물세트러', color:'lav',  icon:'box'},
+    {name:'단풍 맛집러', color:'pink', icon:'food'},
+    {name:'블프 수익러', color:'mint', icon:'coin'},
+    {name:'연말 결산러', color:'lav',  icon:'calendar'}
+  ];
+  const SEGS = [
+    {name:'선발대', range:'1~10일', bonus:'win',  desc:'모집글 뜨면 바로 신청하는 사람'},
+    {name:'꾸준러', range:'11~20일', bonus:'rank', desc:'1일 1포로 조용히 쌓는 사람'},
+    {name:'막차러', range:'21~31일', bonus:'money', desc:'마감 직전에 몰아서 터뜨리는 사람'}
+  ];
+  // [월][구간] 종합 한 줄 (36개)
+  const SUMMARY = [
+    null,
+    ['새해 첫 체험단 당첨이 내년 운의 시작이에요. 1월 모집글은 다 넣어 보세요.',
+     '결심한 1일 1포가 내년엔 진짜 습관이 돼요. 3월만 넘기면 쭉 가요.',
+     '연초에 미뤄 둔 글이 내년 봄에 효자가 돼요. 지금 쌓아 두세요.'],
+    ['이른 봄 모집글에 당첨운이 몰려요. 2월 말부터 신청 손가락 풀어 두세요.',
+     '남들 쉴 때 올린 글이 내년에 먼저 떠요. 비수기가 내 시즌이에요.',
+     '준비만 하다 끝나지 않는 해예요. 내년엔 넣은 만큼 돌아와요.'],
+    ['새 학기처럼 새 키워드를 잡는 해예요. 3월에 정한 주제가 1년을 끌어요.',
+     '키워드 하나를 파고든 글이 내년 여름 상위에 올라가요.',
+     '막판 스퍼트 체질이라 내년 하반기에 원고료 체험단이 몰려요.'],
+    ['사진 운이 좋은 해예요. 벚꽃 시즌 전에 카메라 설정부터 손보세요.',
+     '꾸준히 올린 사진 글이 내년엔 포토 체험단 당첨으로 이어져요.',
+     '늦게 올린 글이 더 오래 읽혀요. 시즌 끝물 글을 노려 보세요.'],
+    ['선물 키워드에 당첨운이 붙어요. 5월 전에 선물 글 세 개는 써 두세요.',
+     '이웃이 늘어나는 해예요. 챙겨 준 만큼 서이추가 돌아와요.',
+     '마감 직전 신청에서 뜻밖의 고단가 체험단이 터져요.'],
+    ['실내 체험단에 운이 있어요. 홈카페·홈트 키워드 챙기세요.',
+     '비 오는 날 올린 글이 내년에 꾸준히 읽혀요. 날씨 안 가리고 쓰세요.',
+     '하반기 수익운이 세요. 상반기엔 CPA 글 틀만 잡아 두면 돼요.'],
+    ['숙박·호텔 체험단 당첨운이 강해요. 여름 전에 숙소 후기 하나 써 두세요.',
+     '여행 글이 내년 상위노출을 끌어요. 지역 이름 꼭 제목에 넣으세요.',
+     '휴가철 막차 체험단에서 큰 거 하나 잡아요. 7~8월 모집글 놓치지 마세요.'],
+    ['실내 콘텐츠 운이에요. 더울 때 쓴 글이 겨울까지 읽혀요.',
+     '꾸준함이 노출로 바뀌는 해예요. 8월에 쓴 글이 11월에 떠요.',
+     '늦여름 수익운이 좋아요. 쇼핑커넥트 링크 정리해 두세요.'],
+    ['선물세트 체험단 당첨운이 붙어요. 추석 전 모집글은 다 넣으세요.',
+     '명절 전후 꾸준히 올린 글이 내년 검색을 먹어요.',
+     '막차 신청이 잘 되는 해예요. 마감 1시간 전 신청에 운이 있어요.'],
+    ['맛집 체험단 당첨운이 강해요. 가을 전에 음식 사진 연습해 두세요.',
+     '동네 맛집 글이 지역 키워드 상위를 잡아요. 꾸준히만 쓰세요.',
+     '가을 하반기에 원고료 제안이 몰려요. 포트폴리오 글 3개 정리하세요.'],
+    ['할인 시즌 전 체험단에 당첨운이 와요. 11월 모집글 주목하세요.',
+     '수익 글을 꾸준히 쌓은 사람에게 내년 블프가 보답해요.',
+     '연말 막판 수익운이 가장 센 유형이에요. 11~12월에 몰아 터져요.'],
+    ['연말 결산 글이 내년 당첨운을 열어요. 올해 체험단 정리 글 하나 쓰세요.',
+     '마지막까지 1일 1포 지킨 사람에게 1월부터 노출운이 와요.',
+     '막차로 들어와서 가장 빨리 등업하는 유형이에요. 5일 챌린지부터 완주하세요.']
+  ];
+  const WIN = [
+    '상반기에 원고료 체험단 하나가 뜻밖에 당첨돼요. 신청 문구는 짧게.',
+    '경쟁률 높은 곳보다 모집 인원 적은 곳에서 당첨 소식이 와요.',
+    '"설마" 하고 넣은 곳에서 당첨 문자가 와요. 일단 넣으세요.',
+    '맛집보다 배송 체험단에서 운이 터져요. 제품 체험단 챙기세요.',
+    '봄에 넣은 신청이 줄줄이 당첨돼요. 3~4월 모집글 놓치지 마세요.',
+    '가을 숙박 체험단에 운이 붙어요. 주말 일정 비워 두세요.',
+    '당첨은 꾸준히, 큰 건 하반기에. 연말 모집글에 주목하세요.',
+    '신청서 첫 줄에 내 블로그 주제를 적으면 당첨률이 올라가요.'
+  ];
+  const RANK = [
+    '오래된 글 하나가 갑자기 상위에 가요. 제목만 손봐 두세요.',
+    '경쟁 적은 긴 키워드에 운이 있어요. 긴 제목이 효자예요.',
+    '사진 많은 글이 먼저 떠요. 15장 넘긴 글부터 올라가요.',
+    '상반기엔 잠잠하다 여름부터 노출이 터져요. 포기 금지.',
+    '지역 키워드 운이 강해요. 동네 이름 붙인 글이 먼저 떠요.',
+    '발행 후 1시간이 중요해요. 올리자마자 이웃 댓글 돌면 달라져요.',
+    '쇼핑 글보다 정보성 글이 오래 상위에 남아요.',
+    '꾸준히 쓴 주제 하나가 내 블로그 대표 키워드가 돼요.'
+  ];
+  const MONEY = [
+    '원고료 단가가 올라가는 해예요. 포트폴리오 글 3개만 정리하세요.',
+    'CPA 링크 하나가 조용히 효자 노릇을 해요. 정보성 글에 자연스럽게.',
+    '쇼핑커넥트 운이 상반기에 와요. 내가 실제로 쓰는 물건부터.',
+    '네이버 메이트 수익이 꾸준히 쌓여요. 기대 말고 켜만 두세요.',
+    '"원고료 얼마예요?" 쪽지가 먼저 오는 해예요.',
+    '수익은 하반기에 몰려요. 상반기는 글 쌓는 시기예요.',
+    '협찬보다 원고료, 원고료보다 꾸준한 수익. 조용히 큰 해예요.',
+    '체험단 두 개가 겹쳐서 행복한 고민을 하는 날이 와요.'
+  ];
+  const NEIGHBOR = [
+    '먼저 신청한 서이추가 거의 다 받아져요. 하루 5명씩만.',
+    '댓글 남긴 이웃이 진짜 이웃이 돼요. "확인했습니당" 한 줄도 좋아요.',
+    '같은 주제 블로거와 이웃 되면 노출까지 같이 올라가요.',
+    '카페 서이추 글에서 오래 가는 이웃을 만나요.',
+    '내 글에 먼저 댓글 다는 단골 이웃이 셋 생겨요.',
+    '이웃 수보다 소통하는 이웃이 늘어요. 숫자는 신경 끄세요.',
+    '봄에 맺은 이웃이 가을에 체험단 정보를 물어다 줘요.',
+    '이웃 글에 남긴 "화이팅" 한마디가 내 방문자로 돌아와요.'
+  ];
+  const STYLES = {
+    lurk:  {name:'눈팅파',   bonus:'win',   line:'아직 조용한 편이라 내년 첫 활동에 운이 몰려요. 첫 신청이 바로 당첨.'},
+    post:  {name:'글쟁이파', bonus:'rank',  line:'글이 많은 사람이라 내년엔 쌓인 글이 노출로 돌아와요.'},
+    cmt:   {name:'댓글파',   bonus:'nb',    line:'댓글이 많은 사람이라 내년엔 이웃 운이 유난히 좋아요.'},
+    heart: {name:'하트파',   bonus:'win',   line:'좋아요를 많이 누른 사람이라 뿌린 하트가 당첨운으로 돌아와요.'},
+    all:   {name:'올라운드파', bonus:'up',  line:'글·댓글·좋아요가 고른 사람이라 등업이 남보다 빨라요.'}
+  };
+  function styleOf(p,c,l){
+    const t=p+c+l; if(t<10) return 'lurk';
+    const pr=p/t, cr=c/t, lr=l/t;
+    if(pr>=.4) return 'post';
+    if(cr>=.45) return 'cmt';
+    if(lr>=.45) return 'heart';
+    return 'all';
+  }
+  // ---- 블로그 사주 (실제 오행·지지 체계를 블로그에 빗댐) ----
+  // 양력 월 → 월지 오행 (1월 축土, 2인木, 3묘木, 4진土, 5사火, 6오火, 7미土, 8신金, 9유金, 10술土, 11해水, 12자水)
+  const MONTH_ELEM = [null,'토','목','목','토','화','화','토','금','금','토','수','수'];
+  const ELEM = {
+    목:{hanja:'木', name:'성장형', color:'초록', swatch:'#BFEBDC', dir:'동쪽',
+        trait:'글이 나무처럼 자라는 사람. 한 번 뿌리내린 주제는 오래 가요.',
+        y2027:'목생화(木生火). 내 기운이 정미년의 불을 키워 줘요. 노력한 글이 바로 반응으로 돌아오는 해예요. 다만 불이 세지면 나무가 타니 번아웃만 조심.',
+        stars:4, gold:[2,3,11,12], warn:[8,9]},
+    화:{hanja:'火', name:'화력형', color:'빨강·분홍', swatch:'#F7CBDA', dir:'남쪽',
+        trait:'클릭 화력지원 체질. 올리면 터지고, 댓글이 붙으면 더 불붙어요.',
+        y2027:'정(丁)과 같은 불 기운이라 올해 화력이 최대예요. 화생토로 흙(未)까지 밀어주니 쌓이는 것도 많아요. 대신 너무 태우면 재만 남으니 쉬는 날을 정해 두세요.',
+        stars:4, gold:[2,3,5,6], warn:[11,12]},
+    토:{hanja:'土', name:'꾸준형', color:'베이지·노랑', swatch:'#EFE6D2', dir:'중앙',
+        trait:'1일 1포 체질. 화려하진 않아도 쌓이면 제일 단단한 블로그가 돼요.',
+        y2027:'화생토(火生土). 정미년의 불이 내 흙을 데워 주고, 미(未)는 나와 같은 흙이에요. 올해 기운이 나를 키워 주는 가장 좋은 궁합. 벌려 둔 걸 거두는 해예요.',
+        stars:5, gold:[5,6,7,10], warn:[2,3]},
+    금:{hanja:'金', name:'수익형', color:'흰색·은색', swatch:'#F3F3F7', dir:'서쪽',
+        trait:'숫자에 밝은 사람. 원고료, CPA, 쇼핑커넥트 쪽에서 감이 좋아요.',
+        y2027:'화극금(火剋金). 상반기엔 불이 쇠를 두드려 압박이 있어요. 그런데 두드려야 단단해지죠. 하반기 미(未) 흙이 토생금으로 나를 받쳐 주니 반전은 가을부터예요.',
+        stars:3, gold:[4,8,9,10], warn:[5,6]},
+    수:{hanja:'水', name:'소통형', color:'검정·네이비', swatch:'#9FB0D4', dir:'북쪽',
+        trait:'물처럼 스며드는 사람. 댓글과 이웃으로 흐름을 만드는 타입이에요.',
+        y2027:'수극화(水剋火). 내가 올해의 불을 다스리는 쪽이라 흐름은 내 손에 있어요. 다만 토극수로 흙(未)이 물길을 막을 수 있으니 하반기엔 속도 조절. 혼자 말고 같이 가세요.',
+        stars:3, gold:[8,9,11,12], warn:[1,7]}
+  };
+  // 가입 일 → 12신살 (1일 겁살, 2일 재살 … 12일 화개살, 13일 다시 겁살)
+  const SAL_ORDER = ['겁살','재살','천살','지살','도화살','월살','망신살','장성살','반안살','역마살','육해살','화개살'];
+  const SAL = {
+    겁살:  {hanja:'劫煞', tag:'글감 선점 주의', stars:3, bonus:null,
+            text:'빼앗기는 기운이라 글감을 남이 먼저 올리기 쉬워요. 대신 추진력은 최고. 떠오르면 그날 발행하고, 글은 꼭 백업해 두세요.'},
+    재살:  {hanja:'災煞', tag:'트러블 주의', stars:2, bonus:null,
+            text:'예기치 않은 변수가 끼는 살이에요. 체험단 조건·기한·반납 규정은 캡처해 두고, 한 번 넘기면 오히려 단단해져요.'},
+    천살:  {hanja:'天煞', tag:'알고리즘 변수', stars:3, bonus:null,
+            text:'내 탓 아닌 변수가 오는 살이에요. 노출 로직이나 정책이 바뀌어도 흔들리지 마세요. 기본기(제목·사진·꾸준함) 지킨 사람만 돌아와요.'},
+    지살:  {hanja:'地煞', tag:'새 터전', stars:4, bonus:'win',
+            text:'새 땅을 밟는 살이에요. 새 카테고리, 새 주제, 지역 키워드 시작하기 딱 좋아요. 동네 맛집·지역 체험단에 운이 붙어요.'},
+    도화살:{hanja:'桃花煞', tag:'인기 폭발', stars:5, bonus:'nb',
+            text:'매력이 터지는 살이에요. 조회수·이웃·댓글이 몰려요. 프로필 사진과 소개글 한 번 손보면 효과가 두 배예요.'},
+    월살:  {hanja:'月煞', tag:'에너지 관리', stars:2, bonus:null,
+            text:'기운이 빠지기 쉬운 살이에요. 무리한 1일 1포보다 예약 발행으로 저축해 두세요. 쉬는 날을 정한 사람이 끝까지 가요.'},
+    망신살:{hanja:'亡身煞', tag:'노출은 되는데', stars:3, bonus:'rank',
+            text:'이름이 알려지는 살인데 실수도 같이 드러나요. 발행 전 한 번 더 읽고, 협찬 표기와 오타만 잡으면 노출은 알아서 따라와요.'},
+    장성살:{hanja:'將星煞', tag:'카페의 리더', stars:5, bonus:'up',
+            text:'장군의 별이에요. 주도하는 자리에 운이 있어요. 메이트 모집, 챌린지 리드, 후기 정리 글처럼 앞장서는 일에서 존재감이 커져요.'},
+    반안살:{hanja:'攀鞍煞', tag:'등업·승급', stars:5, bonus:'up',
+            text:'안장에 오르는 살, 승진의 기운이에요. 쌓아 온 활동이 등급으로 인정받아요. 올해 등업은 거의 예약이에요.'},
+    역마살:{hanja:'驛馬煞', tag:'여행 체험단', stars:4, bonus:'win',
+            text:'움직일수록 좋은 살이에요. 숙박·여행·지역 체험단에 당첨운이 붙고, 돌아다닌 만큼 글감이 생겨요. 집에만 있으면 아까워요.'},
+    육해살:{hanja:'六害煞', tag:'의존 금지', stars:3, bonus:null,
+            text:'도움은 받되 기대지 말라는 살이에요. 협업·제휴 조건은 꼼꼼히 보고, 내 글은 내 손으로. 꾸준함이 부적이에요.'},
+    화개살:{hanja:'華蓋煞', tag:'내공형', stars:4, bonus:'rank',
+            text:'혼자 깊게 파는 살이에요. 한 주제를 오래 판 글이 명작이 돼요. 눈팅도 공부였고, 올해 그 내공이 상위노출로 돌아와요.'}
+  };
+  // 신살 아이콘
+  const SI = {
+    겁살:'<path d="M22 4L10 23h9l-3 13 14-20h-9z" fill="#CFC8F3"/>',
+    재살:'<path d="M20 6l12 4v10c0 8-6 14-12 16-6-2-12-8-12-16V10z" fill="#F7CBDA"/><path d="M20 12l-3 8h5l-3 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    천살:'<path d="M12 30a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 0 12z" fill="#C3DDF8"/><path d="M30 6l1.5 3.5L35 11l-3.5 1.5L30 16l-1.5-3.5L25 11l3.5-1.5z" fill="#CFC8F3"/>',
+    지살:'<path d="M4 32q16-8 32 0v4H4z" fill="#BFEBDC"/><rect x="18" y="8" width="3" height="24" rx="1.5" fill="#7FCFB6"/><path d="M21 9h12l-4 5 4 5H21z" fill="#F7CBDA"/>',
+    도화살:'<circle cx="20" cy="10" r="6" fill="#F7CBDA"/><circle cx="29" cy="17" r="6" fill="#F7CBDA"/><circle cx="26" cy="27" r="6" fill="#F7CBDA"/><circle cx="14" cy="27" r="6" fill="#F7CBDA"/><circle cx="11" cy="17" r="6" fill="#F7CBDA"/><circle cx="20" cy="20" r="5" fill="#fff"/>',
+    월살:'<path d="M26 5a15 15 0 1 0 9 26A12 12 0 0 1 26 5z" fill="#CFC8F3"/><circle cx="31" cy="12" r="2" fill="#F7CBDA"/>',
+    망신살:'<path d="M6 8h28v18H22l-8 7v-7H6z" fill="#F7CBDA"/><rect x="18.5" y="12" width="3" height="7" rx="1.5" fill="#fff"/><circle cx="20" cy="22" r="1.8" fill="#fff"/>',
+    장성살:'<rect x="9" y="6" width="3" height="30" rx="1.5" fill="#A99EE6"/><path d="M12 7h22l-6 7 6 7H12z" fill="#CFC8F3"/><path d="M22 10l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#fff"/>',
+    반안살:'<path d="M8 32h8v-8h8v-8h8v-6" fill="none" stroke="#BFEBDC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="8" r="5" fill="#F7CBDA"/>',
+    역마살:'<path d="M4 20L36 7l-9 27-7-11z" fill="#C3DDF8"/><path d="M20 23l16-16" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    육해살:'<rect x="6" y="14" width="18" height="12" rx="6" fill="none" stroke="#CFC8F3" stroke-width="4"/><rect x="16" y="14" width="18" height="12" rx="6" fill="none" stroke="#F7CBDA" stroke-width="4"/>',
+    화개살:'<path d="M4 20a16 16 0 0 1 32 0z" fill="#BFEBDC"/><path d="M4 20q4-4 8 0t8 0 8 0 8 0" fill="none" stroke="#fff" stroke-width="2"/><path d="M20 20v12a3 3 0 0 1-6 0" fill="none" stroke="#7FCFB6" stroke-width="2.5" stroke-linecap="round"/>'
+  };
+  // 활동 성향 → 올해의 타로 (메이저 아르카나)
+  const TAROT = {
+    post:  {num:'I',    name:'마법사', en:'The Magician', key:'재능을 펼치는 해',
+            text:'가진 도구를 전부 꺼내 쓰는 카드예요. 글 쓰는 사람에게 나오면 "이제 보여 줄 때"라는 뜻. 묵혀 둔 글감을 올해 다 꺼내세요.',
+            icon:'<path d="M26 10v32M10 26h32" stroke="#CFC8F3" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="26" r="7" fill="#F7CBDA"/>'},
+    cmt:   {num:'VI',   name:'연인', en:'The Lovers', key:'관계가 열리는 해',
+            text:'선택과 연결의 카드예요. 댓글로 사람을 잇는 사람에게 나오면 올해 맺은 인연이 오래 간다는 뜻. 서이추 신청, 망설이지 마세요.',
+            icon:'<path d="M26 44s-16-10-16-20a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 10-16 20-16 20z" fill="#F7CBDA"/>'},
+    heart: {num:'XVII', name:'별', en:'The Star', key:'희망이 돌아오는 해',
+            text:'베푼 것이 돌아오는 카드예요. 좋아요를 많이 누른 사람에게 딱이에요. 기대 없이 뿌린 응원이 올해 당첨과 이웃으로 돌아와요.',
+            icon:'<path d="M26 6l5 14h15l-12 9 5 14-13-9-13 9 5-14-12-9h15z" fill="#C3DDF8"/>'},
+    all:   {num:'XXI',  name:'세계', en:'The World', key:'완성과 등업의 해',
+            text:'한 바퀴를 다 돈 사람에게 나오는 완성 카드예요. 글·댓글·좋아요를 고루 한 당신에게 올해는 등업과 인정이 와요. 다음 단계로 넘어갈 준비 완료.',
+            icon:'<circle cx="26" cy="26" r="16" fill="none" stroke="#BFEBDC" stroke-width="4"/><circle cx="26" cy="26" r="6" fill="#BFEBDC"/>'},
+    lurk:  {num:'IX',   name:'은둔자', en:'The Hermit', key:'내공을 쌓는 해',
+            text:'혼자 등불 들고 길을 찾는 카드예요. 눈팅으로 보낸 시간은 낭비가 아니라 공부였어요. 올해 첫 글을 올리면 생각보다 멀리 가요.',
+            icon:'<path d="M26 8v12M18 20h16l-3 24H21z" fill="#CFC8F3"/><circle cx="26" cy="14" r="5" fill="#F7CBDA"/>'}
+  };
+  // ---- 아이콘 (viewBox 0 0 40 40) ----
+  const I = {
+    // 운 5종
+    win:'<rect x="6" y="11" width="28" height="20" rx="4" fill="#fff"/><path d="M6 14l14 10 14-10" fill="none" stroke="#A99EE6" stroke-width="2.5" stroke-linejoin="round"/><circle cx="31" cy="11" r="5" fill="#F7CBDA"/><path d="M28.5 11l2 2 3-3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+    rank:'<rect x="7" y="24" width="6" height="9" rx="2" fill="#fff"/><rect x="17" y="18" width="6" height="15" rx="2" fill="#fff"/><rect x="27" y="11" width="6" height="22" rx="2" fill="#fff"/><path d="M8 16l10-6 7 4 8-8" fill="none" stroke="#7FCFB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 6h4v4" fill="none" stroke="#7FCFB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    money:'<ellipse cx="20" cy="27" rx="12" ry="5" fill="#fff"/><ellipse cx="20" cy="22" rx="12" ry="5" fill="#fff" stroke="#86B9EE" stroke-width="1.5"/><ellipse cx="20" cy="17" rx="12" ry="5" fill="#fff" stroke="#86B9EE" stroke-width="1.5"/><circle cx="27" cy="11" r="6" fill="#86B9EE"/><text x="27" y="13.5" text-anchor="middle" font-size="7" font-family="Jua" fill="#fff">₩</text>',
+    nb:'<circle cx="14" cy="15" r="6" fill="#fff"/><circle cx="26" cy="15" r="6" fill="#fff"/><path d="M4 32a10 10 0 0 1 20 0z" fill="#fff"/><path d="M16 32a10 10 0 0 1 20 0z" fill="#fff" opacity=".85"/><path d="M20 23l-1.5-1.5a2 2 0 0 1 3 0z" fill="#EE9DB8"/><path d="M20 24.5s-3-2-3-4a1.6 1.6 0 0 1 3-.6 1.6 1.6 0 0 1 3 .6c0 2-3 4-3 4z" fill="#EE9DB8"/>',
+    up:'<path d="M8 30l3-16 6 7 3-10 3 10 6-7 3 16z" fill="#fff"/><rect x="8" y="30" width="24" height="4" rx="1.5" fill="#A99EE6"/><circle cx="11" cy="13" r="2.2" fill="#F7CBDA"/><circle cx="20" cy="10" r="2.2" fill="#F7CBDA"/><circle cx="29" cy="13" r="2.2" fill="#F7CBDA"/>',
+    // 오행
+    목:'<rect x="18" y="22" width="4" height="12" rx="2" fill="#7FCFB6"/><path d="M20 24q-10 0-11-11 10 0 11 11z" fill="#BFEBDC"/><path d="M20 20q10 0 11-11-10 0-11 11z" fill="#BFEBDC"/><circle cx="20" cy="34" r="2" fill="#7FCFB6"/>',
+    화:'<path d="M20 5c2 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 3-8 0 3 1 4 2 4 0-5 1-8 3-12z" fill="#F7CBDA"/><path d="M20 20c1 3 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z" fill="#fff"/>',
+    토:'<path d="M4 32l10-14 6 8 5-6 11 12z" fill="#E7DCC4"/><path d="M4 32l10-14 5 7-4 7z" fill="#EFE6D2"/><circle cx="31" cy="11" r="4" fill="#F7CBDA"/>',
+    금:'<path d="M12 10h16l6 8-14 16L6 18z" fill="#F3F3F7" stroke="#CFC8F3" stroke-width="1.5"/><path d="M6 18h28M12 10l8 24 8-24M16 18l4-8 4 8" fill="none" stroke="#CFC8F3" stroke-width="1.5"/>',
+    수:'<path d="M20 5c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z" fill="#C3DDF8"/><path d="M15 24a5 5 0 0 0 4 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    // 궁합
+    match:'<path d="M14 30s-9-6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z" fill="#F7CBDA"/><path d="M26 32s-9-6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z" fill="#CFC8F3" opacity=".9"/>',
+    // 행운 아이템
+    keyword:'<path d="M6 8h14l14 14-12 12L6 20z" fill="#CFC8F3"/><circle cx="12" cy="14" r="2.5" fill="#fff"/>',
+    time:'<circle cx="20" cy="21" r="13" fill="#C3DDF8"/><path d="M20 12v9l6 4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6l-5 4M28 6l5 4" stroke="#86B9EE" stroke-width="2.5" stroke-linecap="round"/>',
+    board:'<rect x="7" y="8" width="26" height="24" rx="4" fill="#BFEBDC"/><rect x="12" y="14" width="16" height="2.5" rx="1" fill="#fff"/><rect x="12" y="20" width="16" height="2.5" rx="1" fill="#fff"/><rect x="12" y="26" width="10" height="2.5" rx="1" fill="#fff"/><rect x="15" y="4" width="10" height="6" rx="2" fill="#7FCFB6"/>'
+  };
+  // 띠 12종 (얼굴)
+  const ZI = {
+    쥐:'<circle cx="11" cy="12" r="6" fill="#CFC8F3"/><circle cx="29" cy="12" r="6" fill="#CFC8F3"/><circle cx="20" cy="23" r="12" fill="#E1D9F5"/><circle cx="15" cy="21" r="1.8" fill="#3A3650"/><circle cx="25" cy="21" r="1.8" fill="#3A3650"/><ellipse cx="20" cy="27" rx="2.5" ry="1.8" fill="#EE9DB8"/>',
+    소:'<path d="M6 10q4 8 10 8M34 10q-4 8-10 8" fill="none" stroke="#A99EE6" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="22" r="12" fill="#E1D9F5"/><ellipse cx="20" cy="27" rx="6" ry="4" fill="#F7CBDA"/><circle cx="15" cy="19" r="1.8" fill="#3A3650"/><circle cx="25" cy="19" r="1.8" fill="#3A3650"/><circle cx="18" cy="27" r="1" fill="#3A3650"/><circle cx="22" cy="27" r="1" fill="#3A3650"/>',
+    호랑이:'<path d="M8 12l4-7 5 6zM32 12l-4-7-5 6z" fill="#F7CBDA"/><circle cx="20" cy="22" r="12" fill="#F7CBDA"/><path d="M12 15l3 3M28 15l-3 3M20 10v4" stroke="#3A3650" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="21" r="1.8" fill="#3A3650"/><circle cx="25" cy="21" r="1.8" fill="#3A3650"/><ellipse cx="20" cy="26" rx="2.5" ry="1.6" fill="#3A3650"/>',
+    토끼:'<ellipse cx="14" cy="9" rx="4" ry="8" fill="#F7CBDA"/><ellipse cx="26" cy="9" rx="4" ry="8" fill="#F7CBDA"/><circle cx="20" cy="24" r="11" fill="#fff" stroke="#F7CBDA" stroke-width="1.5"/><circle cx="16" cy="23" r="1.8" fill="#3A3650"/><circle cx="24" cy="23" r="1.8" fill="#3A3650"/><ellipse cx="20" cy="27" rx="2" ry="1.4" fill="#EE9DB8"/>',
+    용:'<path d="M10 11l-3-8 7 4zM30 11l3-8-7 4z" fill="#7FCFB6"/><circle cx="20" cy="22" r="12" fill="#BFEBDC"/><path d="M4 24h5M31 24h5" stroke="#7FCFB6" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="20" r="1.8" fill="#3A3650"/><circle cx="25" cy="20" r="1.8" fill="#3A3650"/><ellipse cx="20" cy="27" rx="5" ry="3" fill="#fff"/>',
+    뱀:'<path d="M8 30c0-6 6-6 12-6s12 0 12-6-6-6-12-6-10 0-10-5" fill="none" stroke="#BFEBDC" stroke-width="7" stroke-linecap="round"/><circle cx="10" cy="7" r="5" fill="#BFEBDC"/><circle cx="9" cy="6" r="1.3" fill="#3A3650"/><path d="M5 8l-3 1" stroke="#EE9DB8" stroke-width="1.5" stroke-linecap="round"/>',
+    말:'<path d="M12 8q8-4 16 0v10H12z" fill="#A99EE6"/><ellipse cx="20" cy="22" rx="10" ry="13" fill="#CFC8F3"/><circle cx="16" cy="18" r="1.8" fill="#3A3650"/><circle cx="24" cy="18" r="1.8" fill="#3A3650"/><ellipse cx="20" cy="29" rx="6" ry="4" fill="#E1D9F5"/><circle cx="18" cy="29" r="1" fill="#3A3650"/><circle cx="22" cy="29" r="1" fill="#3A3650"/>',
+    양:'<circle cx="10" cy="14" r="6" fill="#fff"/><circle cx="30" cy="14" r="6" fill="#fff"/><circle cx="14" cy="8" r="6" fill="#fff"/><circle cx="26" cy="8" r="6" fill="#fff"/><circle cx="20" cy="7" r="6" fill="#fff"/><circle cx="20" cy="23" r="10" fill="#E1D9F5"/><path d="M8 20a3 3 0 1 0 3-3M32 20a3 3 0 1 1-3-3" fill="none" stroke="#A99EE6" stroke-width="2"/><circle cx="16" cy="22" r="1.8" fill="#3A3650"/><circle cx="24" cy="22" r="1.8" fill="#3A3650"/><ellipse cx="20" cy="27" rx="2.2" ry="1.5" fill="#EE9DB8"/>',
+    원숭이:'<circle cx="8" cy="20" r="5" fill="#E7DCC4"/><circle cx="32" cy="20" r="5" fill="#E7DCC4"/><circle cx="20" cy="21" r="12" fill="#E7DCC4"/><path d="M11 23a9 9 0 0 1 18 0 9 7 0 0 1-18 0z" fill="#FBF5E8"/><circle cx="16" cy="21" r="1.8" fill="#3A3650"/><circle cx="24" cy="21" r="1.8" fill="#3A3650"/>',
+    닭:'<path d="M14 9q3-6 6-1 3-5 6 1 2-3 4 1v4H12z" fill="#EE9DB8"/><circle cx="20" cy="23" r="11" fill="#fff" stroke="#F7CBDA" stroke-width="1.5"/><circle cx="16" cy="21" r="1.8" fill="#3A3650"/><circle cx="24" cy="21" r="1.8" fill="#3A3650"/><path d="M17 27l3 3 3-3z" fill="#A99EE6"/>',
+    개:'<ellipse cx="9" cy="20" rx="5" ry="9" fill="#A99EE6"/><ellipse cx="31" cy="20" rx="5" ry="9" fill="#A99EE6"/><circle cx="20" cy="22" r="11" fill="#CFC8F3"/><circle cx="16" cy="20" r="1.8" fill="#3A3650"/><circle cx="24" cy="20" r="1.8" fill="#3A3650"/><ellipse cx="20" cy="26" rx="2.5" ry="1.8" fill="#3A3650"/><path d="M17 29q3 2 6 0" fill="none" stroke="#3A3650" stroke-width="1.5" stroke-linecap="round"/>',
+    돼지:'<path d="M8 12l3-7 6 5zM32 12l-3-7-6 5z" fill="#F7CBDA"/><circle cx="20" cy="22" r="12" fill="#F7CBDA"/><circle cx="15" cy="19" r="1.8" fill="#3A3650"/><circle cx="25" cy="19" r="1.8" fill="#3A3650"/><ellipse cx="20" cy="26" rx="5" ry="3.5" fill="#EE9DB8"/><circle cx="18" cy="26" r="1" fill="#3A3650"/><circle cx="22" cy="26" r="1" fill="#3A3650"/>'
+  };
+  // 긴 설명을 "본문 + 마지막 한 줄" 두 단락으로
+  function splitP(t){
+    const parts = t.split(/(?<=\.)\s+/);
+    if(parts.length < 3) return `<p>${t}</p>`;
+    const tail = parts.pop();
+    return `<p>${parts.join(' ')}</p><p>${tail}</p>`;
+  }
+  const svg = (inner, cls='') => `<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true">${inner}</svg>`;
+  const LEVELS = ['뉴비','체험신입','체험고수','체험만렙','체험의신'];
+  const UP_TAIL = [
+    '출석체크 꾸준히 하면 더 빨라져요.',
+    '댓글 수가 열쇠예요. 응원 댓글부터.',
+    '게시글 하나만 더 올리면 돼요.',
+    '연말 활동왕 이벤트가 디딤돌이 돼요.',
+    '5일 챌린지 완주가 지름길이에요.',
+    '후기 글 하나가 등업을 당겨요.'
+  ];
+  const UP_MONTH = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월'];
+  const KEYWORDS = ['홈카페','다이소','호캉스','육아템','뷰티','동네 맛집','전시회','반려동물','인테리어','캠핑','다이어트','편의점 신상'];
+  const TIMES = ['아침 7시','오전 10시','점심 12시','오후 3시','저녁 7시','밤 9시','밤 11시'];
+  const BOARDS = ['출석체크','체험단 모집','체험단 후기','체험단 메이트 찾기','1일 1포 인증','블로그 상위노출','수익 인증','블로거 대나무숲','긴급출동! 클릭 화력지원','블로그 서로이웃','자유게시판','찐후기','이거 vs 저거','오늘의 앱테크 정답','진행중 이벤트'];
+  const SEG_PHRASE = ['모집글 뜨자마자 손 드는','매일 한 편씩 쌓는','마감 직전에 몰아 터뜨리는'];
+  const STYLE_PHRASE = {lurk:'조용히 다 보고 있던', post:'글로 말하는', cmt:'댓글로 카페를 데우는', heart:'하트 뿌리고 다니는', all:'글·댓글·좋아요 다 챙기는'};
+  const ELEM_SHORT = {목:'자라는 나무 기운', 화:'활활 타는 불 기운', 토:'단단한 흙 기운', 금:'날 선 쇠 기운', 수:'스며드는 물 기운'};
+  const TOP = {
+    win:  {label:'체험단 당첨운', tip:'모집글은 고민 말고 일단 다 넣으세요.', cheer:['2027년, 기다리던 소식이 먼저 찾아와요 🍀','넣은 만큼 돌아오는 해, 망설이지 마요 🔥']},
+    rank: {label:'상위노출운',   tip:'제목 한 줄에 공들인 글이 떠요.',       cheer:['내년엔 쌓아 둔 게 드디어 빛을 봐요 ✨','조용히 쌓은 하루하루가 올라가는 해예요 🌱']},
+    money:{label:'원고료·수익운', tip:'포트폴리오 글 3개만 정리해 두세요.',    cheer:['내년엔 노력이 숫자로 돌아와요 💪','뿌린 씨앗 거두는 해, 2027 퐈이어🔥']},
+    nb:   {label:'서이추운',     tip:'먼저 인사하는 쪽이 이겨요.',           cheer:['내년엔 좋은 사람이 먼저 다가와요 🤝','먼저 건넨 인사가 복으로 돌아오는 해 💌']},
+    up:   {label:'등업운',       tip:'출석체크랑 댓글만 꾸준히.',             cheer:['한 계단 올라서는 해, 2027 화이팅 🔥','내년엔 노력한 만큼 인정받아요 ⭐']}
+  };
+
+  const ICONS = {
+    resolve:'<circle cx="48" cy="48" r="44" fill="#CFC8F3"/><rect x="32" y="26" width="32" height="44" rx="5" fill="#fff"/><path d="M39 44l6 6 12-12" fill="none" stroke="#A99EE6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="58" width="20" height="3" rx="1.5" fill="#CFC8F3"/>',
+    prep:'<circle cx="48" cy="48" r="44" fill="#C3DDF8"/><path d="M48 70V40" stroke="#86B9EE" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="34" r="9" fill="#fff"/><circle cx="36" cy="46" r="7" fill="#fff"/><circle cx="60" cy="46" r="7" fill="#fff"/><circle cx="48" cy="40" r="4" fill="#F7CBDA"/>',
+    keyword:'<circle cx="48" cy="48" r="44" fill="#BFEBDC"/><circle cx="44" cy="44" r="14" fill="none" stroke="#fff" stroke-width="6"/><path d="M54 54l12 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="44" cy="44" r="5" fill="#7FCFB6"/>',
+    photo:'<circle cx="48" cy="48" r="44" fill="#F7CBDA"/><rect x="28" y="36" width="40" height="30" rx="6" fill="#fff"/><rect x="40" y="30" width="16" height="8" rx="3" fill="#fff"/><circle cx="48" cy="51" r="9" fill="#EE9DB8"/><circle cx="48" cy="51" r="4" fill="#fff"/>',
+    gift:'<circle cx="48" cy="48" r="44" fill="#F7CBDA"/><rect x="30" y="44" width="36" height="26" rx="4" fill="#fff"/><rect x="28" y="36" width="40" height="10" rx="3" fill="#fff"/><rect x="45" y="36" width="6" height="34" fill="#EE9DB8"/><path d="M48 36q-10-12-14-2 4 4 14 2zm0 0q10-12 14-2-4 4-14 2z" fill="#EE9DB8"/>',
+    cup:'<circle cx="48" cy="48" r="44" fill="#C3DDF8"/><path d="M32 40h30v16a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#fff"/><path d="M62 44h5a6 6 0 0 1 0 12h-5" fill="none" stroke="#fff" stroke-width="4"/><path d="M42 34q0-4 3-6M50 34q0-4 3-6" fill="none" stroke="#86B9EE" stroke-width="3" stroke-linecap="round"/>',
+    hotel:'<circle cx="48" cy="48" r="44" fill="#C3DDF8"/><rect x="30" y="28" width="36" height="42" rx="4" fill="#fff"/><rect x="36" y="34" width="6" height="6" fill="#86B9EE"/><rect x="45" y="34" width="6" height="6" fill="#86B9EE"/><rect x="54" y="34" width="6" height="6" fill="#86B9EE"/><rect x="36" y="44" width="6" height="6" fill="#86B9EE"/><rect x="45" y="44" width="6" height="6" fill="#86B9EE"/><rect x="54" y="44" width="6" height="6" fill="#86B9EE"/><rect x="44" y="58" width="8" height="12" fill="#86B9EE"/>',
+    fan:'<circle cx="48" cy="48" r="44" fill="#BFEBDC"/><circle cx="48" cy="48" r="20" fill="none" stroke="#fff" stroke-width="5"/><path d="M48 48l0-16a8 8 0 0 1 0 16zM48 48l14 8a8 8 0 0 1-14-8zM48 48l-14 8a8 8 0 0 1 14-8z" fill="#fff"/><circle cx="48" cy="48" r="4" fill="#7FCFB6"/>',
+    box:'<circle cx="48" cy="48" r="44" fill="#CFC8F3"/><path d="M30 40l18-8 18 8v24l-18 8-18-8z" fill="#fff"/><path d="M30 40l18 8 18-8M48 48v24" fill="none" stroke="#A99EE6" stroke-width="3"/>',
+    food:'<circle cx="48" cy="48" r="44" fill="#F7CBDA"/><circle cx="48" cy="50" r="18" fill="#fff"/><circle cx="48" cy="50" r="10" fill="#EE9DB8"/><path d="M28 32v16M34 32v16M31 32v24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M66 32q-4 6 0 14v12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>',
+    coin:'<circle cx="48" cy="48" r="44" fill="#BFEBDC"/><ellipse cx="48" cy="60" rx="18" ry="7" fill="#fff"/><ellipse cx="48" cy="52" rx="18" ry="7" fill="#fff" stroke="#7FCFB6" stroke-width="2"/><ellipse cx="48" cy="44" rx="18" ry="7" fill="#fff" stroke="#7FCFB6" stroke-width="2"/><ellipse cx="48" cy="36" rx="18" ry="7" fill="#fff" stroke="#7FCFB6" stroke-width="2"/>',
+    calendar:'<circle cx="48" cy="48" r="44" fill="#CFC8F3"/><rect x="29" y="31" width="38" height="36" rx="6" fill="#fff"/><rect x="29" y="31" width="38" height="10" rx="6" fill="#A99EE6"/><circle cx="40" cy="52" r="3" fill="#CFC8F3"/><circle cx="48" cy="52" r="3" fill="#CFC8F3"/><circle cx="56" cy="52" r="3" fill="#A99EE6"/><circle cx="40" cy="60" r="3" fill="#CFC8F3"/><circle cx="48" cy="60" r="3" fill="#CFC8F3"/>'
+  };
+
+  // ---------- 유틸 ----------
+  const $ = id => document.getElementById(id);
+  // 사용자 입력은 HTML에 넣기 전에 반드시 이스케이프
+  const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  // 닉네임: 제어문자·태그 기호 제거, 20자 제한
+  const cleanNick = v => String(v||'').replace(/[\u0000-\u001F\u007F<>]/g,'').trim().slice(0,20);
+  const clampNum = v => Math.min(999999, Math.max(0, parseInt(v,10) || 0));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 같은 월·일 구간이면 같은 결과가 나오도록 시드 난수
+  function mulberry(seed){ return function(){ let t = seed += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const segOf = d => d <= 10 ? 0 : d <= 20 ? 1 : 2;
+  const starStr = n => '★'.repeat(n) + '☆'.repeat(5-n);
+
+  // 일 select 채우기
+  for(let i=1;i<=31;i++){ const o=document.createElement('option'); o.value=i; o.textContent=i+'일'; $('day').appendChild(o); }
+
+  // ---------- 상태 ----------
+  let state = { fields:{}, result:null };
+  const FIELD_IDS = ['nick','month','day','level','posts','comments','likes'];
+  function snapshotFields(){
+    FIELD_IDS.forEach(id => state.fields[id] = $(id).value);
+    window.claude?.hot?.snapshot?.(()=>state);
+  }
+  FIELD_IDS.forEach(id => { $(id).addEventListener('input', snapshotFields); $(id).addEventListener('change', snapshotFields); });
+
+  // ---------- 운세 계산 (결정적) ----------
+  function compute(month, day, level, nick, p=0, c=0, l=0){
+    month = Math.min(12, Math.max(1, parseInt(month,10)||1));
+    day = Math.min(31, Math.max(1, parseInt(day,10)||1));
+    if(!LEVELS.includes(level)) level = LEVELS[0];
+    nick = cleanNick(nick);
+    p = clampNum(p); c = clampNum(c); l = clampNum(l);
+    const seg = segOf(day);
+    const styleKey = styleOf(p,c,l);
+    const styleIdx = Object.keys(STYLES).indexOf(styleKey);
+    const rnd = mulberry(month*100 + seg*7 + styleIdx*13 + 2027);
+    const pk = arr => arr[Math.floor(rnd()*arr.length)];
+    const st = () => 2 + Math.floor(rnd()*3); // 2~4
+    const stars = { win:st(), rank:st(), money:st(), nb:st(), up:st() };
+    stars[SEGS[seg].bonus] = Math.min(5, stars[SEGS[seg].bonus] + 1);
+    const style = STYLES[styleKey];
+    stars[style.bonus] = Math.min(5, stars[style.bonus] + 1);
+    const total = p+c+l;
+    const growth = 1.2 + rnd()*0.8;
+    const predPosts = Math.min(999999, Math.round(Math.max(p,2)*growth)), predComments = Math.min(999999, Math.round(Math.max(c,5)*growth));
+    const elemKey = MONTH_ELEM[month], elem = ELEM[elemKey];
+    const salKey = SAL_ORDER[(day-1)%12], sal = SAL[salKey];
+    const tarot = TAROT[styleKey];
+    // 궁합이 좋으면 당첨운, 나쁘면 조언만 (별은 깎지 않음)
+    if(elem.stars>=4) stars.win = Math.min(5, stars.win+1);
+    if(sal.bonus) stars[sal.bonus] = Math.min(5, stars[sal.bonus]+1);
+    const li = LEVELS.indexOf(level);
+    const next = li < 4 ? LEVELS[li+1] : null;
+    const upText = next
+      ? `${next} 등업은 ${pk(UP_MONTH)}쯤 와요. ${pk(UP_TAIL)}`
+      : `이미 끝판왕이에요. 내년엔 등업 대신 다른 멤버 등업을 축하해 줄 일이 많아요.`;
+    if(!next) stars.up = 5;
+    return {
+      nick, month, day, seg, level, p, c, l,
+      styleKey, styleName: style.name, styleLine: style.line, predPosts, predComments,
+      elemKey, salKey, tarotName: tarot.name,
+      summary: SUMMARY[month][seg],
+      win: pk(WIN), rank: pk(RANK), money: pk(MONEY), nb: pk(NEIGHBOR), up: upText,
+      stars,
+      keyword: pk(KEYWORDS), time: pk(TIMES), board: pk(BOARDS),
+      topKey: ['win','rank','money','nb','up'].reduce((a,b)=> stars[b] > stars[a] ? b : a),
+      cheerIdx: Math.floor(rnd()*2)
+    };
+  }
+
+  function render(r){
+    const m = MONTHS[r.month], sg = SEGS[r.seg];
+    const typeName = `${m.name} · ${sg.name} · ${r.styleName}`;
+    $('rBadge').textContent = `${r.month}월 ${sg.range} 가입 · 2027`;
+    $('rIcon').innerHTML = ICONS[m.icon];
+    $('rType').textContent = typeName;
+    $('rNick').textContent = (r.nick ? `${r.nick} 님 · ` : '') + r.level;
+    $('rDesc').innerHTML = `${sg.desc}.<br>${r.summary}`;
+    const total = r.p + r.c + r.l;
+    $('rMini').innerHTML = total > 0 ? `
+      <div><small>활동 성향</small><b style="font-size:16px">${r.styleName}</b></div>
+      <div><small>내년 예상 게시글</small><b>${r.predPosts}</b></div>
+      <div><small>내년 예상 댓글</small><b>${r.predComments}</b></div>
+    ` : `<div style="grid-column:1/-1;text-align:left;font-size:14px;color:var(--ink-soft)">활동 성향 <b style="display:inline;font-size:15px">${r.styleName}</b> · ${r.styleLine}</div>`;
+
+    const el = ELEM[r.elemKey], sal = SAL[r.salKey], tr = TAROT[r.styleKey];
+    $('rSaju').innerHTML = `
+      <div class="tiles">
+        <div class="tile"><small>오행</small>${svg(I[r.elemKey])}<b style="font-size:18px">${el.hanja} ${r.elemKey}</b><div class="sub">${el.name}</div></div>
+        <div class="tile"><small>신살</small>${svg(SI[r.salKey])}<b style="font-size:18px">${r.salKey}</b><div class="sub">${sal.tag}</div></div>
+        <div class="tile"><small>궁합</small>${svg(I.match)}<b class="stars">${starStr(el.stars)}</b><div class="sub">불·흙의 해</div></div>
+      </div>
+      <div class="row"><div class="ic">${svg(I[r.elemKey])}</div><div><h3>오행 ${el.hanja} ${r.elemKey}<span>${el.name}</span></h3><p>${el.trait}</p></div></div>
+      <div class="row"><div class="ic">${svg(I.match)}</div><div><h3>2027 정미년 궁합<span class="stars">${starStr(el.stars)}</span></h3>${splitP(el.y2027)}</div></div>
+      <div class="row"><div class="ic">${svg(SI[r.salKey])}</div><div><h3>${r.salKey}<span>${sal.hanja} · ${sal.tag}</span><span class="stars">${starStr(sal.stars)}</span></h3>${splitP(sal.text)}</div></div>
+      <div class="row" style="display:block">
+      <div class="months"><small>체험단 신청 황금 달</small>${el.gold.map(m=>`<span class="chip">${m}월</span>`).join('')}</div>
+      <div class="months"><small>숨 고르는 달</small>${el.warn.map(m=>`<span class="chip warn">${m}월</span>`).join('')}</div>
+      <div class="months"><small>행운의 색</small><span class="chip" style="background:${el.swatch};border:1px solid var(--line)">${el.color}</span><small style="margin-left:8px">행운의 방향</small><span class="chip" style="background:var(--sky)">${el.dir}</span></div>
+      </div>
+    `;
+    $('rTarot').innerHTML = `
+      <div class="tcard"><span class="num">${tr.num}</span><svg viewBox="0 0 52 52" aria-hidden="true">${tr.icon}</svg><span class="tname">${tr.name}</span></div>
+      <div><h3>${tr.name}<span>${tr.en}</span></h3><p style="color:var(--lav-deep);margin-bottom:4px">${tr.key}</p><p>${tr.text}</p></div>
+    `;
+
+    const s = r.stars;
+    $('rFortunes').innerHTML = `
+      <div class="f lav"><div class="dot">${svg(I.win)}</div><div><h3>체험단 당첨운<span class="stars">${starStr(s.win)}</span></h3><p>${r.win}</p></div></div>
+      <div class="f mint"><div class="dot">${svg(I.rank)}</div><div><h3>상위노출운<span class="stars">${starStr(s.rank)}</span></h3><p>${r.rank}</p></div></div>
+      <div class="f sky"><div class="dot">${svg(I.money)}</div><div><h3>원고료·수익운<span class="stars">${starStr(s.money)}</span></h3><p>${r.money}</p></div></div>
+      <div class="f pink"><div class="dot">${svg(I.nb)}</div><div><h3>서이추운<span class="stars">${starStr(s.nb)}</span></h3><p>${r.nb}</p></div></div>
+      <div class="f lav"><div class="dot">${svg(I.up)}</div><div><h3>등업운<span class="stars">${starStr(s.up)}</span></h3><p>${r.up}</p></div></div>
+    `;
+    $('rLucky').innerHTML = `
+      <div>${svg(I.keyword)}<small>행운의 키워드</small><b style="font-size:16px">${r.keyword}</b></div>
+      <div>${svg(I.time)}<small>행운의 포스팅 시간</small><b style="font-size:16px">${r.time}</b></div>
+      <div>${svg(I.board)}<small>행운의 게시판</small><b style="font-size:15px;line-height:1.3">${r.board}</b></div>
+    `;
+    const top = TOP[r.topKey], cheer = top.cheer[r.cheerIdx];
+    const who = r.nick ? `${esc(r.nick)} 님` : `${r.month}월 ${sg.range} 가입 멤버님`;
+    const nextLv = LEVELS[LEVELS.indexOf(r.level)+1];
+    $('rCheer').innerHTML = `
+      <p>${SEG_PHRASE[r.seg]} <b>${m.name}</b>이자 ${STYLE_PHRASE[r.styleKey]} <b>${r.styleName}</b>, ${who}.
+      ${ELEM_SHORT[r.elemKey]}에 <b>${r.salKey}</b>(${sal.tag})까지 붙었으니 2027년엔 <b>${top.label}</b>이 제일 세요.
+      ${top.tip}${nextLv ? ` ${nextLv}까지 얼마 안 남았어요.` : ' 체험의신답게 뒤에서 끌어 주세요.'}</p>
+      <div class="cheer">${cheer}</div>
+    `;
+
+    $('shareText').value =
+`🎁 2027 체험단 운세 | ${r.month}월 ${sg.range} 가입${r.nick ? ' | ' + r.nick : ''}
+${typeName}
+오행 ${el.hanja}(${el.name}) · ${r.salKey}(${sal.tag}) · 정미년 궁합 ${starStr(el.stars)} · 타로 ${tr.name}
+당첨운 ${starStr(s.win)} 노출운 ${starStr(s.rank)} 수익운 ${starStr(s.money)}
+서이추운 ${starStr(s.nb)} 등업운 ${starStr(s.up)}
+행운의 키워드 ${r.keyword} / 포스팅 ${r.time} / ${r.board}
+제일 센 운: ${top.label} · ${cheer}`;
+  }
+
+  function showResult(r){
+    state.result = r;
+    window.claude?.hot?.snapshot?.(()=>state);
+    render(r);
+    $('stage').classList.remove('on');
+    $('result').classList.add('on');
+    $('formCard').style.display = 'none';
+    $('hero').style.display = 'none';
+    $('result').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
+  }
+
+  $('form').addEventListener('submit', e=>{
+    e.preventDefault();
+    const month = parseInt($('month').value,10), day = parseInt($('day').value,10);
+    if(!month || !day){ $('err').style.display='block'; return; }
+    $('err').style.display='none';
+    const r = compute(month, day, $('level').value, $('nick').value, $('posts').value, $('comments').value, $('likes').value);
+
+    if(reduced){ showResult(r); return; }
+
+    $('formCard').style.display='none';
+    $('hero').style.display='none';
+    const stage = $('stage'), cap = $('capsuleOut');
+    cap.className = 'capsule-out';
+    stage.classList.remove('on'); void stage.offsetWidth; stage.classList.add('on');
+    $('stageMsg').textContent = '레버를 돌리는 중…';
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    setTimeout(()=>{ $('stageMsg').textContent = '캡슐이 떨어졌어요!'; cap.classList.add('show'); }, 1900);
+    setTimeout(()=>{ $('stageMsg').textContent = '열어 보는 중…'; cap.classList.add('open'); }, 2700);
+    setTimeout(()=>{ showResult(r); }, 3300);
+  });
+
+  $('againBtn').addEventListener('click', ()=>{
+    state.result = null;
+    window.claude?.hot?.snapshot?.(()=>state);
+    $('result').classList.remove('on');
+    $('formCard').style.display='';
+    $('hero').style.display='';
+    $('toast').textContent=''; $('shareBox').style.display='none';
+    window.scrollTo({top:0,behavior: reduced ? 'auto' : 'smooth'});
+  });
+
+  $('copyBtn').addEventListener('click', async ()=>{
+    const txt = $('shareText').value;
+    try{
+      await navigator.clipboard.writeText(txt);
+      $('toast').textContent = '복사했어요. 카페 댓글에 붙여 넣어 보세요.';
+    }catch(err){
+      $('shareBox').style.display='block';
+      $('shareText').select();
+      $('toast').textContent = '아래 글을 길게 눌러 복사해 주세요.';
+    }
+  });
+
+  // ---------- 복원 ----------
+  function start(saved){
+    if(saved && saved.fields){
+      state.fields = saved.fields;
+      FIELD_IDS.forEach(id => { if(saved.fields[id] != null) $(id).value = saved.fields[id]; });
+    }
+    if(saved && saved.result && saved.result.month){ showResult(compute(saved.result.month, saved.result.day, saved.result.level, saved.result.nick, saved.result.p||0, saved.result.c||0, saved.result.l||0)); }
+  }
+  if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
