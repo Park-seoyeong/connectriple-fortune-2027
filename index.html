@@ -991,11 +991,14 @@ ${typeName}
     const canvas = await html2canvas($('shareCard'), {scale:2, backgroundColor:'#ffffff', logging:false, useCORS:true});
     return new Promise(res => canvas.toBlob(res, 'image/png'));
   }
+  // 클로드 아티팩트 뷰어 안에서는 파일 저장이 막혀 있어 저장 버튼을 숨기고 길게 누르기/복사만 안내
+  const inArtifact = /(^|\.)claude\.ai$/.test(location.hostname) || !!window.claude?.hot;
+  if(inArtifact) $('imgSaveBtn').style.display = 'none';
   $('imgBtn').addEventListener('click', async ()=>{
     const modal = $('imgModal'), box = $('imgBox');
     modal.classList.add('on'); $('imgToast').textContent=''; lastBlob = null;
     box.innerHTML = '<div class="gen">이미지 만드는 중…</div>';
-    $('imgTip').textContent = isMobile ? '이미지를 길게 눌러 저장한 뒤 네이버 글에 넣으세요.' : '이미지 복사 버튼을 누르고 네이버 글 본문에 붙여 넣으세요(Ctrl+V). 안 되면 저장 후 올려 주세요.';
+    $('imgTip').textContent = isMobile ? '이미지를 길게 눌러 저장한 뒤 네이버 글에 넣으세요.' : (inArtifact ? '이미지 복사 버튼을 누르고 네이버 글 본문에 붙여 넣으세요(Ctrl+V). 안 되면 이미지를 우클릭해 저장해 주세요.' : '이미지 복사 버튼을 누르고 네이버 글 본문에 붙여 넣으세요(Ctrl+V). 안 되면 저장 후 올려 주세요.');
     try{
       lastBlob = await makeImage();
       if(lastUrl) URL.revokeObjectURL(lastUrl);
