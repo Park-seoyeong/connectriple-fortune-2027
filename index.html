@@ -428,6 +428,7 @@
         <button class="ghost" id="imgCloseBtn" type="button">닫기</button>
       </div>
       <div class="mtoast" id="imgToast"></div>
+      <p style="text-align:center;font-size:14px;margin:8px 0 0"><a href="https://cafe.naver.com/dfan" target="_blank" rel="noopener noreferrer" style="color:var(--lav-deep)">커넥트리플 체험단 카페 바로가기</a></p>
     </div>
   </div>
   <div class="share-card" id="shareCard" aria-hidden="true"></div>
@@ -469,17 +470,17 @@
   // ---------- 데이터 ----------
   const MONTHS = [
     null,
-    {name:'새해 결심러', color:'lav',  icon:'resolve'},
-    {name:'꽃샘 준비러', color:'sky',  icon:'prep'},
-    {name:'새 학기 키워드러', color:'mint', icon:'keyword'},
-    {name:'벚꽃 포토러', color:'pink', icon:'photo'},
-    {name:'선물 체험러', color:'pink', icon:'gift'},
-    {name:'장마 홈카페러', color:'sky',  icon:'cup'},
-    {name:'휴가 호캉스러', color:'sky',  icon:'hotel'},
-    {name:'폭염 실내러', color:'mint', icon:'fan'},
-    {name:'추석 선물세트러', color:'lav',  icon:'box'},
-    {name:'단풍 맛집러', color:'pink', icon:'food'},
-    {name:'블프 수익러', color:'mint', icon:'coin'},
+    {name:'결심 실천러', color:'lav',  icon:'resolve'},
+    {name:'묵묵 준비러', color:'sky',  icon:'prep'},
+    {name:'키워드 헌터', color:'mint', icon:'keyword'},
+    {name:'사진 장인', color:'pink', icon:'photo'},
+    {name:'선물 큐레이터', color:'pink', icon:'gift'},
+    {name:'집콕 리뷰어', color:'sky',  icon:'cup'},
+    {name:'여행 기록러', color:'sky',  icon:'hotel'},
+    {name:'실내 꿀템러', color:'mint', icon:'fan'},
+    {name:'꼼꼼 비교러', color:'lav',  icon:'box'},
+    {name:'맛집 탐방러', color:'pink', icon:'food'},
+    {name:'할인 정보통', color:'mint', icon:'coin'},
     {name:'연말 결산러', color:'lav',  icon:'calendar'}
   ];
   const SEGS = [
@@ -514,7 +515,7 @@
     ['실내 콘텐츠 운이에요. 더울 때 쓴 글이 겨울까지 읽혀요.',
      '꾸준함이 노출로 바뀌는 해예요. 8월에 쓴 글이 11월에 떠요.',
      '늦여름 수익운이 좋아요. 쇼핑커넥트 링크 정리해 두세요.'],
-    ['선물세트 체험단 당첨운이 붙어요. 추석 전 모집글은 다 넣으세요.',
+    ['비교 글에 당첨운이 붙어요. 두세 개 놓고 꼼꼼히 비교한 후기가 통해요.',
      '명절 전후 꾸준히 올린 글이 내년 검색을 먹어요.',
      '막차 신청이 잘 되는 해예요. 마감 1시간 전 신청에 운이 있어요.'],
     ['맛집 체험단 당첨운이 강해요. 가을 전에 음식 사진 연습해 두세요.',
@@ -885,7 +886,7 @@
       <div class="cheer">${cheer}</div>
     `;
 
-    const site = (location.protocol.startsWith('http') && !/claude\.ai$/.test(location.hostname)) ? location.host + location.pathname.replace(/index\.html$/,'') : '커넥트리플 체험단 카페';
+    const site = 'cafe.naver.com/dfan';
     $('shareCard').innerHTML = `
       <div class="sc-top"><b>2027 체험단 운세</b><span>커넥트리플 체험단</span></div>
       <div class="sc-hero">
@@ -915,7 +916,7 @@
         <div>${svgImg(I.board,34)}<small>게시판</small><b style="font-size:17px">${r.board}</b></div>
       </div>
       <div class="sc-cheer">${cheer}</div>
-      <div class="sc-foot"><span>재미로 보는 운세예요</span><span>${site}</span></div>
+      <div class="sc-foot"><span>재미로 보는 운세예요</span><span>커넥트리플 체험단 · ${site}</span></div>
     `;
 
     $('shareText').value =
@@ -993,9 +994,13 @@ ${typeName}
     return new Promise(res => canvas.toBlob(res, 'image/png'));
   }
   // 클로드 아티팩트 뷰어 안에서는 파일 저장이 막혀 있어 저장 버튼을 숨기고 길게 누르기/복사만 안내
-  const inArtifact = /(^|\.)claude\.ai$/.test(location.hostname) || !!window.claude?.hot;
-  if(inArtifact) $('imgSaveBtn').style.display = 'none';
+  const inArtifact = /(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname) || !!window.claude?.hot;
+  if(inArtifact) $('imgSaveBtn').style.display = 'none'; // 뷰어가 저장을 허용하면 아래에서 다시 보여줌
   if(isMobile) $('imgCopyBtn').style.display = 'none'; // 이미지 복사는 PC 브라우저에서만 동작
+  let dl = null; // 클로드 뷰어의 저장 기능 (없으면 null)
+  if(window.claude && typeof window.claude.use === 'function'){
+    window.claude.use('downloads').then(ns => { dl = ns || null; if(dl) $('imgSaveBtn').style.display = ''; }).catch(()=>{});
+  }
   $('imgBtn').addEventListener('click', async ()=>{
     const modal = $('imgModal'), box = $('imgBox');
     modal.classList.add('on'); $('imgToast').textContent=''; lastBlob = null;
@@ -1019,13 +1024,24 @@ ${typeName}
       $('imgToast').textContent = isMobile ? '이 브라우저는 복사가 안 돼요. 이미지를 길게 눌러 저장해 주세요.' : '복사가 막혀 있어요. 저장 버튼으로 받아서 올려 주세요.';
     }
   });
-  $('imgSaveBtn').addEventListener('click', ()=>{
-    if(!lastUrl){ $('imgToast').textContent='이미지가 아직 준비되지 않았어요.'; return; }
+  $('imgSaveBtn').addEventListener('click', async ()=>{
+    if(!lastBlob || !lastUrl){ $('imgToast').textContent='이미지가 아직 준비되지 않았어요.'; return; }
+    const name = '2027-체험단-운세.png';
+    if(dl){
+      try{
+        await dl.save({filename: name, data: lastBlob});
+        $('imgToast').textContent = '저장했어요. 다운로드 폴더를 확인하세요.';
+      }catch(err){
+        const code = err && err.code;
+        $('imgToast').textContent = code === 'declined' ? '저장을 취소했어요.' : code === 'rate_limited' ? '잠시 후 다시 눌러 주세요.' : '여기서는 저장이 안 돼요. 이미지를 우클릭하거나 길게 눌러 저장해 주세요.';
+      }
+      return;
+    }
     try{
-      const a = document.createElement('a'); a.href = lastUrl; a.download = '2027-체험단-운세.png'; document.body.appendChild(a); a.click(); a.remove();
+      const a = document.createElement('a'); a.href = lastUrl; a.download = name; document.body.appendChild(a); a.click(); a.remove();
       $('imgToast').textContent = '저장했어요. 다운로드 폴더를 확인하세요. 안 보이면 이미지를 길게 눌러 저장해 주세요.';
     }catch(err){
-      $('imgToast').textContent = '저장이 막혀 있어요. 이미지를 길게 누르거나 우클릭해서 저장해 주세요.';
+      $('imgToast').textContent = '저장이 막혀 있어요. 이미지를 우클릭하거나 길게 눌러 저장해 주세요.';
     }
   });
   $('imgCloseBtn').addEventListener('click', ()=> $('imgModal').classList.remove('on'));
