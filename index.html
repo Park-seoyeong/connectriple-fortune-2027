@@ -374,6 +374,8 @@
           <option value="체험고수">체험고수</option>
           <option value="체험만렙">체험만렙</option>
           <option value="체험의신">체험의신</option>
+          <option value="스탭">스탭</option>
+          <option value="매니저">매니저</option>
         </select>
         </div>
       </div>
@@ -739,6 +741,9 @@
   };
   const svg = (inner, cls='') => `<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true">${inner}</svg>`;
   const LEVELS = ['뉴비','체험신입','체험고수','체험만렙','체험의신'];
+  const STAFF = ['스탭','매니저']; // 운영진은 등업 대상이 아니라 별도 문구
+  const STAFF_UP = {스탭:'등업 대신 멤버들 등업 도장 찍어 줄 일이 많아요. 운영진 복이 곧 카페 복이에요.', 매니저:'등업은 졸업했어요. 내년엔 카페가 커지는 만큼 매니저 운도 같이 올라가요.'};
+  const STAFF_CHEER = {스탭:' 스탭답게 멤버들 뒤에서 든든하게 받쳐 주세요.', 매니저:' 매니저답게 올해도 카페를 이끌어 주세요.'};
   const UP_TAIL = [
     '출석체크 꾸준히 하면 더 빨라져요.',
     '댓글 수가 열쇠예요. 응원 댓글부터.',
@@ -845,7 +850,7 @@
     if(!FIELDS[field]) field = '일상·생각';
     month = Math.min(12, Math.max(1, parseInt(month,10)||1));
     day = Math.min(31, Math.max(1, parseInt(day,10)||1));
-    if(!LEVELS.includes(level)) level = LEVELS[0];
+    if(!LEVELS.includes(level) && !STAFF.includes(level)) level = LEVELS[0];
     nick = cleanNick(nick);
     p = clampNum(p); c = clampNum(c); l = clampNum(l);
     const seg = segOf(day);
@@ -868,10 +873,10 @@
     if(elem.stars>=4) stars.win = Math.min(5, stars.win+1);
     if(sal.bonus) stars[sal.bonus] = Math.min(5, stars[sal.bonus]+1);
     const li = LEVELS.indexOf(level);
-    const next = li < 4 ? LEVELS[li+1] : null;
+    const next = li >= 0 && li < 4 ? LEVELS[li+1] : null;
     const upText = next
       ? `${next} 등업은 ${pk(UP_MONTH)}쯤 와요. ${pk(UP_TAIL)}`
-      : `이미 끝판왕이에요. 내년엔 등업 대신 다른 멤버 등업을 축하해 줄 일이 많아요.`;
+      : STAFF_UP[level] || `이미 끝판왕이에요. 내년엔 등업 대신 다른 멤버 등업을 축하해 줄 일이 많아요.`;
     if(!next) stars.up = 5;
     return {
       nick, month, day, seg, level, p, c, l,
@@ -943,11 +948,11 @@
     `;
     const top = TOP[r.topKey], cheer = top.cheer[r.cheerIdx];
     const who = r.nick ? `${esc(r.nick)} 님` : `${r.month}월 ${sg.range} 가입 멤버님`;
-    const nextLv = LEVELS[LEVELS.indexOf(r.level)+1];
+    const nextLv = LEVELS.includes(r.level) ? LEVELS[LEVELS.indexOf(r.level)+1] : null;
     $('rCheer').innerHTML = `
       <p>${SEG_PHRASE[r.seg]} <b>${m.name}</b>이자 ${STYLE_PHRASE[r.styleKey]} <b>${r.styleName}</b>, ${r.field} 블로거 ${who}.
       ${ELEM_SHORT[r.elemKey]}에 <b>${r.salKey}</b>(${sal.tag})까지 붙었으니 2027년엔 <b>${top.label}</b>이 제일 세요.
-      ${top.tip}${nextLv ? ` ${nextLv}까지 얼마 안 남았어요.` : ' 체험의신답게 뒤에서 끌어 주세요.'}</p>
+      ${top.tip}${nextLv ? ` ${nextLv}까지 얼마 안 남았어요.` : (STAFF_CHEER[r.level] || ' 체험의신답게 뒤에서 끌어 주세요.')}</p>
       <div class="cheer">${cheer}</div>
     `;
 
